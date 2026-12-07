@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\BZ}{\mathrm{BZ}}
+\newcommand{\Ptet}{P_{\mathrm{tet}}}
+\newcommand{\Tr}{\mathrm{Tr}}
+
+\title{\textbf{Signed $W(F_4)$ Positivstellensatz Coercivity of $H_{\mathrm{ord}}$, Zero-Quadrature Proof of the 4D $D_4$ Coleman--Weinberg Antiparadox, and Wrap-Free $L=8$ $\mathrm{SU}(3)$ Lattice Yang--Mills QMC}}
+
+\author{Lluis Eriksson\\
+\small Independent Mathematical Physics Researcher\\
+\small \texttt{AIRR.SCIENCE Record ARR-2026-28PKHZ4FTCZTSVC5}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve the three open analytical and numerical problems left by our unsigned $W(F_4)$ coset-gap Positivstellensatz for 4D $D_4$ lattice Yang--Mills theory (\texttt{\small ARR-2026-\allowbreak 3CR3AT82KJ841821}).
+First, switching from the unsigned (twisted-coset) $W(F_4)$ action on the $120$-dimensional link-shift module $B_{120}$ to the \emph{signed} gauge-potential representation ($A_i \mapsto -A_i$ whenever $g e_i = -e_j$) yields a $25$-dimensional symmetric commutant ($1{,}152$ signed-antisymmetric vanishing pairs) with $12$ exact rational central idempotents ($\mathrm{glcm}=576$, dimensions $1+1+4+4+6+8+8+12+16+18+18+24=120$) completely classified without collisions across all $14{,}400$ pairs by four even and three odd bilinear $O(4)$ polynomials (the three odd invariants vanish simultaneously if and only if the pair lies in the $1{,}152$-pair vanishing subspace).
+Second, inside this signed commutant we construct two exact small-integer Sum-of-Squares Laurent Gram identities:
+(i)~on the $24$-dimensional inner shell $B_{24}$, $48 I_{12} - H_{\mathrm{ord}}(p) = 3 Z_{24}(p)^\dagger (4 I_{24} + A_{\mathrm{signed}}) Z_{24}(p)$ with spectrum $\{0^2, 2^8, 4^9, 8^4, 12^1\}$, proving the global sharp upper bound $\lambda_{12}(H_{\mathrm{ord}}(p)) \le 48$ and its unique attainment on the $3$-point triality $X$-orbit $\{(\pi,\pi,0,0),(\pi,0,\pi,0),(\pi,0,0,\pi)\} \bmod 2\pi D_4^*$; and
+(ii)~on $B_{120}$, $12 H_{\mathrm{ord}}(p) + 18 v_0(p)v_0(p)^\dagger - 4\Delta_{D_4}(p) I_{12} = Z(p)^\dagger G_{\mathrm{coerc}} Z(p)$ (only $12/25$ nonzero entries, $\max|v|=46$, rank $87$, nullity $33$), proving the global sharp infrared acoustic coercivity bound $\lambda_2(H_{\mathrm{ord}}(p)) \ge \frac{1}{3}\Delta_{D_4}(p)$ for all $p \in \RR^4$.
+Third, combining these exact spectral envelopes with the exact integer Brillouin-zone trace moments $k=1,\dots,6$ of $H_{\mathrm{alt}}$ and $H_{\mathrm{ord}}$, exact degree-$6$ Hermite--Rolle rational weight systems, a zero-float Bernstein nonpositivity certificate on $[0,1]$, the $D_4$ spherical $4$-design identity $\sum_{j=0}^{11}(p\cdot e_j)^4 = 6\|p\|^4$, and a continuous $16$-corner $24$-cell lower bound $\Delta_{D_4}(p)\ge 12$, we give the first \emph{zero-quadrature} analytic proof of the 4D $D_4$ Coleman--Weinberg antiparadox:
+$\delta_{\mathrm{CW}}^{D_4} = \langle\ln\det' H_{\mathrm{alt}}\rangle_{\BZ} - \langle\ln\det' H_{\mathrm{ord}}\rangle_{\BZ} \le -0.017446 < -17/1000 < 0$.
+All $11$ algebraic, spectral, geometric, and rational-interval theorems are formally machine-checked in standalone, zero-import Lean~4.36.0 (\texttt{\small D4HordCoercivityAndZeroQuadCW.lean}, $2{,}395$ lines, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true})—with the elementary real/complex analytic bridge delineated explicitly in Section~\ref{sec:formalization}—and cross-checked by a $10/10$ AST-audited zero-float SymPy suite and $16/16$ \texttt{pytest} suite.
+Finally, we eliminate the $L=6$ $3\times 3$ coordinate-plane wrap artifact completely on the wrap-free $L=8$ $D_4$ torus ($V=2{,}048$ sites, $24{,}576$ $\mathrm{SU}(3)$ links, $0$ wrap pairs vs.\ $6$ on $L=6$), confirming exact tree-level positivity $\chi_\perp^{\mathrm{tree}}(3,3) = +0.004792$ ($R_{\mathrm{tree}}^{L=8}(3,3) = 1.4416$) and executing a $21$-chain Cabibbo--Marinari ($1\text{ HB} + 2\text{ OR}$) 4D $\mathrm{SU}(3)$ QMC campaign across $L=6$ ($\beta\in[0.6,1.4]$) and $L=8$ ($\beta\in\{1.5,1.9,2.4\}$ with hot/cold controls). All $9$ $L=8$ chains yield strictly positive $\chi_\perp(3,3)>0$ ($+5.1\sigma$ to $+16.9\sigma$), our hot-vs-cold control exposes both a $-4.9\sigma$ finite-volume metastable sector trapping at $L=8,\beta=1.9$ and $\sim 3\sigma$ slow-mode autocorrelation in extended $2\times 2$ loops at $\beta=1.5$, and the $L=6$ confining scan bends $R_{\mathrm{iso}}(2,2)$ downward toward continuum $\mathrm{SO}(4)$ rotational isotropy $\sqrt{3}/2 = 0.8660$.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In four-dimensional lattice Yang--Mills theory \cite{Wilson1974} on the $D_4$ root lattice \cite{Celmaster1982,Symanzik1983,ConwaySloane1999}, the Petrie-cycle plaquette family $\Ptet$ ($72$ four-edge non-planar loops per site arising as three Hamiltonian cycles in each of the $24$ regular $K_4$ cells) admits two natural discrete quadratic fluctuation operators on the $12$-component link-potential bundle $\CC^{12}$ over the Brillouin zone $\BZ = \RR^4 / 2\pi D_4^*$:
+\begin{itemize}
+\item the \emph{alternating (twisted-coset) operator} $H_{\mathrm{alt}}(p)$, whose sign pattern $(+1,-1,+1,-1)$ along each Petrie cycle vanishes identically on the $1$-dimensional twisted gauge orbit $v_{\mathrm{alt}}(p)_i = 1 + e^{i p\cdot e_i}$ and has its $11$ transverse eigenvalues strictly enclosed in $[8, 72]$ globally across the entire Brillouin zone, as certified in our previous work \cite{Eriksson2026Cycle10} via the $27$-dimensional \emph{unsigned} $W(F_4)$ commutant on the $120$-element link-shift module $B_{120}$ (a finite-dimensional symmetry-reduced Positivstellensatz \cite{Putinar1993}); and
+\item the \emph{ordinary gauge-invariant operator} $H_{\mathrm{ord}}(p)$, whose sign pattern $(s_0,s_1,s_2,s_3)\in\{\pm 1\}^4$ follows the oriented edge incidence of each Petrie cycle, vanishes identically on the $1$-dimensional longitudinal gauge orbit $v_0(p)_i = e^{i p\cdot e_i}-1$, satisfies the exact identity $H_{\mathrm{ord}}(p) \equiv 3 H_{K_3}(p)$ across all $144$ entries and shifts relative to the $32$-triangle $K_3$ Hessian (verified in \texttt{cert\_03}, explaining why the tree-level quadratic propagator of the matched action $3w S_{K_3} + (1-w)S_{\Ptet}$ is strictly $w$-independent), and governs the perturbative vacuum polarization and one-loop Coleman--Weinberg effective potential \cite{ColemanWeinberg1973,Eriksson2026Cycle8,Eriksson2026Cycle9} of the magic isotropic $D_4$ action $w^*=2/3$.
+\end{itemize}
+
+Three fundamental problems remained open after \cite{Eriksson2026Cycle10}:
+\begin{enumerate}
+\item \textbf{Global spectral bounds for $H_{\mathrm{ord}}(p)$:} Because $H_{\mathrm{ord}}(p)$ transforms with a \emph{sign flip} $A_i \mapsto -A_i$ whenever a $W(F_4)$ symmetry reverses a positive root $g e_i = -e_j$, it does \emph{not} lie in the unsigned $W(F_4)$ commutant of \cite{Eriksson2026Cycle10}. Moreover, since $\lambda_2(H_{\mathrm{ord}}(p)) \to 0$ quadratically as $p \to 0$ (massless transverse gluons), any global lower bound must be a \emph{sharp infrared acoustic coercivity} inequality $\lambda_2(H_{\mathrm{ord}}(p)) \ge c\,\Delta_{D_4}(p)$ against the $D_4$ scalar Laplacian $\Delta_{D_4}(p) = 2\sum_{j=0}^{11}(1-\cos(p\cdot e_j))$, together with a global sharp upper bound $\lambda_{12}(H_{\mathrm{ord}}(p)) \le \Lambda_{\max}$.
+\item \textbf{Zero-quadrature proof of the 4D $D_4$ Coleman--Weinberg antiparadox:} In \cite{Eriksson2026Cycle8,Eriksson2026Cycle10}, we observed numerically that although $H_{\mathrm{alt}}$ and $H_{\mathrm{ord}}$ have the exact same first BZ trace moment $m_1 = 288$, the variance surplus $\Tr_0(H_{\mathrm{alt}}^2) - \Tr_0(H_{\mathrm{ord}}^2) = 9{,}216 - 8{,}640 = 576 = 24^2 > 0$ drives a strictly negative Coleman--Weinberg log-determinant difference $\delta_{\mathrm{CW}}^{D_4} = \langle\ln\det' H_{\mathrm{alt}}\rangle_{\BZ} - \langle\ln\det' H_{\mathrm{ord}}\rangle_{\BZ} \approx -0.04087 < 0$ (selecting the twisted coset over the trivial vacuum at one loop). Because $\ln\lambda$ diverges as $\lambda \to 0^+$, turning this observation into a completely rigorous, \emph{zero-quadrature} proof requires controlling the infrared logarithmic tail of the $11$ physical modes of $H_{\mathrm{ord}}(p)$ without any optical gap.
+\item \textbf{Wrap-free $L=8$ non-Abelian $\mathrm{SU}(3)$ QMC and confining crossover:} On the $L=6$ $D_4$ torus of \cite{Eriksson2026Cycle10}, $6$ of the $18$ orthogonal root pairs $(e_i,e_j)$ satisfy $3(e_i+e_j) \in 6\ZZ^4$, producing a purely geometric $3\times 3$ coordinate-plane wrap artifact that drives $\chi_\perp(3,3)$ negative at weak coupling. Simultaneously, probing the crossover of the $2\times 2$ Creutz anisotropy ratio \cite{Creutz1980} $R_{\mathrm{iso}}(2,2)=\chi_{60}/\chi_\perp$ from the tree-level value $1.2587$ toward the continuum $\mathrm{SO}(4)$ area-law limit $\sqrt{3}/2 \approx 0.8660$ requires extending the $L=6$ scan down into the confining regime $\beta\in[0.6,1.4]$ and moving $3\times 3$ measurements onto the wrap-free $L=8$ $D_4$ torus ($V=2{,}048$ sites, $24{,}576$ $\mathrm{SU}(3)$ links).
+\end{enumerate}
+
+In this paper we solve all three problems completely, with every algebraic, spectral, geometric, and rational-interval proof independently verified in standalone Lean~4.36.0 \cite{Lean4} (zero external imports, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true}) and a $10/10$ AST-audited zero-float SymPy verification suite.
+
+\section{The Signed \texorpdfstring{$W(F_4)$}{W(F4)} Commutant on \texorpdfstring{$B_{120}$}{B120} and Exact Pure \texorpdfstring{$O(4)$}{O(4)} Classification}
+\label{sec:signed-commutant}
+
+Let $\Phi^+(D_4) = \{e_0,\dots,e_{11}\} \subset \ZZ^4$ be the $12$ positive $D_4$ roots ordered into the three triality blocks $\{(1,\pm 1,0,0),(0,0,1,\pm 1)\}$, $\{(1,0,\pm 1,0),(0,1,0,\pm 1)\}$, and $\{(1,0,0,\pm 1),(0,1,\pm 1,0)\}$, with $\Phi(D_4) = \Phi^+ \cup (-\Phi^+)$. For each $i \in \{0,\dots,11\}$, the $10$ shifts of the $B_{120}$ link-shift module consist of $2$ inner shifts $s \in \{0, -e_i\}$ (forming the $24$-element inner shell $B_{24}$) and $8$ outer shifts $s \in \Phi(D_4)$ with $s\cdot e_i = -1$. Each $a=(i,s) \in B_{120}$ carries its root $e_a = e_i$ and doubled link midpoint $m_a = 2s + e_i$, satisfying $\|m_a\|^2 = 2$ on $B_{24}$ and $\|m_a\|^2 = 6$ on $B_{120}\setminus B_{24}$.
+
+The symmetry group $W(F_4)$ (order $1{,}152$) is generated by the four orthogonal reflections/rotations $g_0:(x_0,x_1,x_2,x_3)\mapsto(x_1,x_0,x_2,x_3)$, $g_1:(x_0,x_1,x_2,x_3)\mapsto(x_1,x_2,x_3,x_0)$, $g_2:(x_0,x_1,x_2,x_3)\mapsto(-x_0,x_1,x_2,x_3)$, and the half-integer Hadamard reflection
+\[
+g_3(x) = \tfrac{1}{2}\bigl(x_0+x_1+x_2+x_3,\; x_0+x_1-x_2-x_3,\; x_0-x_1+x_2-x_3,\; x_0-x_1-x_2+x_3\bigr).
+\] On an oriented link potential $A_i(x)$ associated with the directed edge $x \to x + e_i$, the \emph{signed} representation $\rho_{\mathrm{sgn}}(g)$ acts on $B_{120}$ by
+\begin{equation}
+\label{eq:signed-action}
+g\cdot (i, s) =
+\begin{cases}
+\bigl((j, g s),\; +1\bigr), & \text{if } g e_i = +e_j \in \Phi^+,\\[2pt]
+\bigl((j, g s + g e_i),\; -1\bigr), & \text{if } g e_i = -e_j \in -\Phi^+.
+\end{cases}
+\end{equation}
+Denoting the resulting permutation and sign by $(\pi_g(a), \sigma_g(a)) \in B_{120}\times\{\pm 1\}$, a crucial geometric simplification occurs for the doubled midpoint $m_a = 2s_a + e_a$:
+\begin{equation}
+\label{eq:midpoint-cov}
+m_{\pi_g(a)} = g(m_a), \qquad e_{\pi_g(a)} = \sigma_g(a)\, g(e_a) \qquad (\forall g\in W(F_4),\ a\in B_{120}).
+\end{equation}
+That is, the doubled midpoint transforms \emph{without} a sign flip while the positive root absorbs the exact gauge-potential sign $\sigma_g(a)$.
+
+A symmetric matrix $M \in \RR^{120\times 120}$ belongs to the \emph{signed symmetric commutant} $\mathcal{C}_{\mathrm{sgn}}$ if and only if $M = M^T$ and $M_{\pi_g(a),\pi_g(b)} = \sigma_g(a)\sigma_g(b) M_{ab}$ for all $g \in W(F_4)$.
+
+\begin{theorem}[Signed $W(F_4)$ Commutant and $12$ Central Idempotents; Lean \texttt{thm01,02,05}]
+\label{thm:signed-commutant}
+\leavevmode
+\begin{enumerate}
+\item Under the signed action \eqref{eq:signed-action}, the $27$ unsigned symmetric $W(F_4)$-orbits on $B_{120}\times B_{120}$ split into exactly $25$ signed symmetric basis matrices ($13{,}248$ pairs) and $2$ signed-antisymmetric vanishing orbits ($1{,}152$ pairs, where every $M\in\mathcal{C}_{\mathrm{sgn}}$ must vanish identically because each pair admits an explicit direct anti-stabilizer $w\in W(F_4)$ fixing $(a,b)$ with $\sigma_w(a)\sigma_w(b)=-1$). Thus $\dim\mathcal{C}_{\mathrm{sgn}} = 25$.
+\item Across all $14{,}400$ pairs $(a,b)\in B_{120}\times B_{120}$, define the four even $O(4)$-invariant polynomials
+\[
+K_{\mathrm{even}}(a,b) = \bigl(\|m_a\|^2+\|m_b\|^2,\; m_a\cdot m_b,\; (e_a\cdot e_b)^2,\; (m_a\cdot e_b)^2+(m_b\cdot e_a)^2\bigr)
+\]
+and the three symmetric odd bilinear $O(4)$-invariants
+\[
+x_1 = e_a\cdot e_b,\qquad x_2 = (m_a\cdot e_b)(m_b\cdot e_a),\qquad x_3 = (m_a\cdot e_a)(m_b\cdot e_b).
+\]
+Then $(x_1,x_2,x_3) = (0,0,0)$ \emph{if and only if} $(a,b)$ lies in the $1{,}152$-pair vanishing subspace (the two $K_{\mathrm{even}}$ classes $(8,\pm 2,0,4)$). On all $13{,}248$ non-vanishing pairs, $K_{\mathrm{even}}(a,b)$ separates the $25$ signed orbits with zero collisions, and the sign of the first nonzero invariant among $(x_1,x_2,x_3)$ (up to a single fixed orbit-level sign $\epsilon_o\in\{\pm 1\}$) reproduces the exact signed basis entry $S_{ab}\in\{\pm 1\}$ for all $14{,}400$ pairs. By \eqref{eq:midpoint-cov}, both symmetry and signed $W(F_4)$-equivariance follow purely algebraically from $O(4)$ orthogonality.
+\item The center of $\mathcal{C}_{\mathrm{sgn}}$ is spanned by $12$ mutually orthogonal rational central idempotents $E_0,\dots,E_{11}$ ($\sum_{a=0}^{11} E_a = I_{120}$, $E_a E_b = \delta_{ab} E_a$) with common denominator $\mathrm{glcm} = 576$ and exact isotypic dimensions
+\[
+\bigl(\Tr(E_0),\dots,\Tr(E_{11})\bigr) = (1,\,1,\,4,\,4,\,6,\,8,\,8,\,12,\,16,\,18,\,18,\,24), \qquad \sum_{a=0}^{11}\Tr(E_a) = 120.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+In Lean~4.36.0 (\texttt{thm02\_signed\_wf4\_commutant\_full\_120x120\_bridge}), the full $120\times 120$ matrix product identity $(A B)_{rc} = s C_{rc}$ is lifted from the $25$-component sparse structure-constant product \texttt{mul25V} via a $2$-stage explicit $360$-word $W(F_4)$ transitivity certificate ($120$ Stage-1 words mapping $r\to\{0,2\}$, plus $240$ Stage-2 words comprising $210$ orbit-representative maps and $30$ direct vanishing anti-stabilizers satisfying $\sigma_w(b)\sigma_w(c)=-1$ while fixing $(b,c)$).
+\end{remark}
+
+\section{Exact Signed Sum-of-Squares Spectral Bounds for \texorpdfstring{$H_{\mathrm{ord}}(p)$}{H\_ord(p)}}
+\label{sec:hord-bounds}
+
+Let $Z(p) \in \CC^{120\times 12}$ be the link-shift Fourier evaluation map $(Z(p))_{(i,s),j} = \delta_{ij} e^{i p\cdot s}$, and let $Z_{24}(p) \in \CC^{24\times 12}$ denote its restriction to the inner shell $B_{24}$ ($s \in \{0, -e_i\}$). For any $G \in \mathcal{C}_{\mathrm{sgn}}$, the Hermitian $12\times 12$ Laurent matrix $Z(p)^\dagger G Z(p)$ is positive semidefinite for \emph{all} $p \in \RR^4$ whenever $G \succeq 0$ on $\RR^{120}$.
+
+\subsection{24-Dimensional Inner-Shell Global Upper Bound \texorpdfstring{$\lambda_{12}(H_{\mathrm{ord}}(p)) \le 48$}{lambda\_12(H\_ord(p)) <= 48} and Unique 3-Point \texorpdfstring{$X$}{X}-Orbit}
+\label{subsec:upper-48}
+
+\begin{theorem}[Sharp Upper Bound $\lambda_{12}(H_{\mathrm{ord}}(p)) \le 48$ and $3$-Point $X$-Orbit Uniqueness; Lean \texttt{thm04}, \texttt{thm06}]
+\label{thm:upp24}
+Let $G_{24} = 4 I_{24} + A_{\mathrm{signed}} \in \mathcal{C}_{\mathrm{sgn}}$ be the sparse $2$-orbit signed Gram matrix supported solely on the inner shell $B_{24}$ with integer orbit vector $v_{\mathrm{upp24}} = (4,0,0,0,1,0,\dots,0) \in \ZZ^{25}$ (only $2/25$ nonzero entries). Then:
+\begin{enumerate}
+\item \emph{Exact Laurent Gram identity:} Across all $8{,}124$ distinct $(i,j,\text{shift})$ Laurent triples,
+\begin{equation}
+\label{eq:gram-upp24}
+48 I_{12} - H_{\mathrm{ord}}(p) = 3\, Z_{24}(p)^\dagger\, G_{24}\, Z_{24}(p) \qquad (\forall p \in \RR^4).
+\end{equation}
+\item \emph{Exact spectrum and universal PSD:} $G_{24}$ is supported on only $4$ of the $12$ isotypic blocks, with exact diagonal block eigenvalues
+\[
+E_0(1): 12,\quad E_6(8): 8\ (\mathrm{rk}\ 4),\quad E_{10}(18): 4\ (\mathrm{rk}\ 9),\quad E_{11}(24): 2\ (\mathrm{rk}\ 8),
+\]
+yielding the exact $24\times 24$ spectrum $\{0^2,\, 2^8,\, 4^9,\, 8^4,\, 12^1\}$ (rank $22$, nullity $2$ on $B_{24}$, nullity $98$ on $B_{120}$). Consequently $G_{24} \succeq 0$ universally and $\lambda_{12}(H_{\mathrm{ord}}(p)) \le 48$ for every $p \in \RR^4$.
+\item \emph{Exact rank-$2$ kernel projector and $3$-point triality $X$-orbit uniqueness:} The orthogonal projector $P_{\ker,24} = P_{\mathrm{in}} - Q_{\mathrm{upp24}} G_{24}$ onto $\ker(G_{24}) \subset \RR^{24}$ satisfies $24\,P_{\ker,24} = (2,-2,0,2,-1,1,0,\dots,0) \in \ZZ^{25}$ and forces every $z \in \ker(G_{24})$ to satisfy:
+\begin{align*}
+z(i,-e_i) &= -z(i,0)\quad (\forall i), \qquad \sum_{b=0}^{2} z(4b,0) = 0,\\
+z(4b+t,0) &= z(4b,0)\quad (\forall b\in\{0,1,2\},\ t\in\{0,1,2,3\}).
+\end{align*}
+Hence any nonzero $u \in \CC^{12}$ with $Z_{24}(p)u \in \ker(G_{24})$ is nonzero on all $4$ roots of at least two triality blocks, forcing $e^{-i p\cdot e_i} = -1$ (i.e., $p\cdot e_i \equiv \pi \pmod{2\pi}$) on those $8$ roots. Adding and subtracting root pairs $(e_{4b}, e_{4b+1})$ within each active block gives $2p_\mu \equiv 0 \pmod{2\pi}$ for all four coordinates $\mu\in\{0,1,2,3\}$, forcing $p \in (\pi\ZZ)^4$. Exhausting all $8$ half-period classes in $(\pi\ZZ)^4 / 2\pi D_4^*$ shows that $\lambda_{12}(H_{\mathrm{ord}}(p)) = 48$ is attained \emph{if and only if} $p$ belongs to the exact $3$-point triality $X$-orbit
+\[
+\mathcal{O}_X = \bigl\{(\pi,\pi,0,0),\; (\pi,0,\pi,0),\; (\pi,0,0,\pi)\bigr\} \bmod 2\pi D_4^*,
+\]
+with exact multiplicity $1$ at each $X$-point (where the two active triality blocks carry opposite amplitudes $+1,-1$ and the third vanishes).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Global Sharp Infrared Acoustic Coercivity \texorpdfstring{$\lambda_2(H_{\mathrm{ord}}(p)) \ge \frac{1}{3}\Delta_{D_4}(p)$}{lambda\_2(H\_ord(p)) >= (1/3) Delta\_D4(p)}}
+\label{subsec:coercivity}
+
+Near the infrared origin $p \to 0$, expanding $H_{\mathrm{ord}}(p)$ on the $11$-dimensional transverse subspace $v_0(p)^\perp$ yields the exact continuum Yang--Mills acoustic dispersion $\lambda_2(H_{\mathrm{ord}}(p)) = 2\|p\|^2 + O(\|p\|^4)$, while the $D_4$ scalar Laplacian satisfies $\Delta_{D_4}(p) = 2\sum_{j=0}^{11}(1-\cos(p\cdot e_j)) = 6\|p\|^2 + O(\|p\|^4)$ (by the $D_4$ $2$-design identity $\sum_{j=0}^{11}(p\cdot e_j)^2 = 6\|p\|^2$). Thus $\frac{1}{3}$ is the \emph{exact sharp} infrared ratio $\lim_{p\to 0} \lambda_2(H_{\mathrm{ord}}(p)) / \Delta_{D_4}(p) = 2/6 = 1/3$. Remarkably, this infrared ratio holds \emph{globally} across the entire 4D Brillouin zone without any constant loss, certified by a $12$-entry small-integer signed Gram matrix!
+
+\begin{theorem}[Global Sharp Infrared Acoustic Coercivity; Lean \texttt{thm04}, \texttt{thm07}]
+\label{thm:coercivity}
+Let $G_{\mathrm{coerc}} \in \mathcal{C}_{\mathrm{sgn}}$ be the signed Gram matrix defined by the sparse $12$-nonzero small-integer orbit vector ($\max|v| = 46$)
+\begin{equation}
+\label{eq:coerc-ints}
+v_{\mathrm{coerc}} = \bigl(46,-14,2,14,8,-16,-4,0,0,0,\,17,0,1,0,0,0,-1,-2,0,0,0,0,-6,0,0\bigr) \in \ZZ^{25}.
+\end{equation}
+Then:
+\begin{enumerate}
+\item \emph{Exact Laurent Gram identity:} Across all $8{,}124$ distinct $(i,j,\text{shift})$ Laurent triples,
+\begin{equation}
+\label{eq:gram-coerc}
+12\,H_{\mathrm{ord}}(p) + 18\,v_0(p)v_0(p)^\dagger - 4\,\Delta_{D_4}(p)\,I_{12} = Z(p)^\dagger\, G_{\mathrm{coerc}}\, Z(p) \qquad (\forall p \in \RR^4),
+\end{equation}
+where $v_0(p)_i = e^{i p\cdot e_i}-1$ spans $\ker H_{\mathrm{ord}}(p)$ for $p \not\equiv 0 \pmod{2\pi D_4^*}$.
+\item \emph{Exact $12$-block rational Sum-of-Squares PSD certification:} Every isotypic projection $H_a = G_{\mathrm{coerc}} E_a$ ($a=0,\dots,11$) satisfies an exact rational minimal polynomial of degree $\le 3$ with strictly nonnegative roots (Table~\ref{tab:coerc-blocks}) and admits an exact integer $1$-square or $2$-square Sum-of-Squares decomposition in $\mathcal{C}_{\mathrm{sgn}}$ (zero full degree-$3$ cubics occur, since $E_{11}$ has $e_3 = 0$). Hence $G_{\mathrm{coerc}} \succeq 0$ on $\RR^{120}$ with exact rank $87$ and exact nullity $33$ (certified by its exact Moore--Penrose pseudoinverse $Q_{\mathrm{coerc}}$ and rank-$33$ nullspace projector $P_{\ker,\mathrm{coerc}}$).
+\item \emph{Global sharp coercivity:} Restricting \eqref{eq:gram-coerc} to any transverse vector $u \perp v_0(p)$ eliminates $18\,v_0(p)v_0(p)^\dagger$ identically and yields
+\begin{equation}
+\label{eq:coerc-ineq}
+\lambda_2\bigl(H_{\mathrm{ord}}(p)\bigr) \ge \frac{1}{3}\,\Delta_{D_4}(p) \qquad \forall p \in \RR^4,
+\end{equation}
+with equality attained asymptotically as $p \to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact $12$-isotypic signed $W(F_4)$ spectral decomposition of $G_{24}$ (Theorem~\ref{thm:upp24}) and $G_{\mathrm{coerc}}$ (Theorem~\ref{thm:coercivity}) on $B_{120}$. All $24$ isotypic blocks are certified exact rational sums of $\le 2$ squares in Lean~4.36.0 (\texttt{thm06}, \texttt{thm07}).}
+\label{tab:coerc-blocks}
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}c c c l l@{}}
+\toprule
+Block $E_a$ & $\dim$ & Denom. & $G_{24}$ spectrum (rk / dim) & $G_{\mathrm{coerc}}$ spectrum / minpoly (rk / dim) \\
+\midrule
+$E_0$ & $1$ & $24$ & $12$ ($1/1$) & $336$ ($1/1$) \\
+$E_1$ & $1$ & $96$ & $0$ ($0/1$) & $52$ ($1/1$) \\
+$E_2$ & $4$ & $96$ & $0$ ($0/4$) & $\{0, 52\}$ ($2/4$) \\
+$E_3$ & $4$ & $144$ & $0$ ($0/4$) & $48$ ($4/4$) \\
+$E_4$ & $6$ & $48$ & $0$ ($0/6$) & $0$ ($0/6$) \\
+$E_5$ & $8$ & $36$ & $0$ ($0/8$) & $30$ ($8/8$) \\
+$E_6$ & $8$ & $48$ & $\{0, 8\}$ ($4/8$) & $0$ ($0/8$) \\
+$E_7$ & $12$ & $48$ & $0$ ($0/12$) & $24$ ($12/12$) \\
+$E_8$ & $16$ & $36$ & $0$ ($0/16$) & $6$ ($16/16$) \\
+$E_9$ & $18$ & $64$ & $0$ ($0/18$) & $H^2 - 48 H + 304 E_9 = 0$ ($18/18$; $24\pm 4\sqrt{17}$) \\
+$E_{10}$ & $18$ & $64$ & $\{0, 4\}$ ($9/18$) & $\{0, 36\}$ ($9/18$) \\
+$E_{11}$ & $24$ & $72$ & $\{0, 2\}$ ($8/24$) & $H^3 - 84 H^2 + 1584 H = 0$ ($16/24$; $0, 42\pm 6\sqrt{5}$) \\
+\midrule
+\textbf{Total} & $\mathbf{120}$ & $\mathrm{glcm}=576$ & \textbf{rk $22$, null $98$ ($2$ on $B_{24}$)} & \textbf{rk $87$, null $33$ (all $12$ PSD)} \\
+\bottomrule
+\end{tabular}}
+\end{center}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_hord_coercivity_and_x_orbit.pdf}
+\caption{Global spectral geometry of $H_{\mathrm{ord}}(p)$ along the high-symmetry 4D $D_4$ Brillouin-zone path $\Gamma \to X \to M \to W \to K \to \Gamma$. \textbf{(a)} The acoustic coercivity ratio $\lambda_2(H_{\mathrm{ord}}(p))/\Delta_{D_4}(p)$ never drops below the certified global floor $1/3$ (Theorem~\ref{thm:coercivity}), attained sharply at $\Gamma$. \textbf{(b)} Top and lowest physical eigenvalues $\lambda_{12}(H_{\mathrm{ord}}(p))$ and $\lambda_2(H_{\mathrm{ord}}(p))$ showing the certified global ceiling $48$ (Theorem~\ref{thm:upp24}), uniquely saturated at the $3$-point triality $X$-orbit.}
+\label{fig:hord-bounds}
+\end{figure}
+
+\section{First Zero-Quadrature Analytic Proof of the 4D \texorpdfstring{$D_4$}{D4} Coleman--Weinberg Antiparadox}
+\label{sec:cw-proof}
+
+We now combine Theorems~\ref{thm:upp24} and \ref{thm:coercivity} with exact integer BZ trace moments, degree-$6$ Hermite--Rolle envelopes, a rational Bernstein certificate, and exact $D_4$ $4$-design / $24$-cell geometry to prove $\delta_{\mathrm{CW}}^{D_4} < 0$ with \emph{zero numerical quadrature} and \emph{zero floating-point arithmetic}.
+
+\subsection{Exact Integer Brillouin-Zone Trace Moments \texorpdfstring{$k=1,\dots,6$}{k=1..6}}
+
+For any Hermitian $12\times 12$ trigonometric polynomial $H(p)$, the Brillouin-zone average $\langle \Tr(H(p)^k)\rangle_{\BZ}$ equals the constant-term (zero-shift) integer trace $\Tr_0(H^k)$. Direct exact symbolic multiplication in \texttt{verify\_zero\_float.py} (\texttt{cert\_07}) and full $12$-row kernel reduction in Lean~4.36.0 (\texttt{thm09\_bz\_trace\_moments\_k1\_to\_k6}) establish:
+\begin{align}
+m_k(H_{\mathrm{alt}}) &= (11,\; 288,\; 9{,}216,\; 342{,}144,\; 14{,}189{,}760,\; 641{,}772{,}288,\; 31{,}121{,}411{,}328)_{k=0}^{6}, \label{eq:m-alt}\\
+m_k(H_{\mathrm{ord}}) &= (11,\; 288,\; 8{,}640,\; 279{,}936,\; 9{,}533{,}376,\; 336{,}763{,}008,\; 12{,}250{,}559{,}232)_{k=0}^{6}, \label{eq:m-ord}
+\end{align}
+where $m_0 = 11$ counts the $11$ physical transverse modes of each operator (since $\lambda_1(H_{\mathrm{alt}}(p)) \equiv 0$ identically on the twisted gauge orbit $v_{\mathrm{alt}}(p)_i = 1 + e^{i p\cdot e_i}$, just as $\lambda_1(H_{\mathrm{ord}}(p)) \equiv 0$ identically on the ordinary gauge orbit $v_0(p)_i = e^{i p\cdot e_i} - 1$). Thus both $H_{\mathrm{alt}}(p)$ and $H_{\mathrm{ord}}(p)$ have exact rank $11$ almost everywhere on $\BZ$, and $m_k = \langle\sum_{a=2}^{12} \lambda_a(H(p))^k\rangle_{\BZ}$ for all $k\ge 0$.
+
+\subsection{Degree-\texorpdfstring{$6$}{6} Hermite--Rolle Envelopes and Bernstein Nonpositivity on \texorpdfstring{$[0,1]$}{[0,1]}}
+
+Because the $7$-th derivative of $\ln\lambda$ satisfies $\frac{d^7}{d\lambda^7}\ln\lambda = 6!\,\lambda^{-7} > 0$ on $(0,\infty)$, classical Hermite--Rolle error theory guarantees:
+\begin{itemize}
+\item The unique degree-$6$ polynomial $P_{\mathrm{hi}}(\lambda)$ interpolating $(\ln\lambda, 1/\lambda)$ at double nodes $\{12^2, 30^2, 50^2\}$ and $\ln\lambda$ at the upper endpoint $72$ has remainder $\ln\lambda - P_{\mathrm{hi}}(\lambda) = \frac{6!}{7!\,\xi^7}(\lambda-12)^2(\lambda-30)^2(\lambda-50)^2(\lambda-72) \le 0$ for all $\lambda \in (0, 72]$, so $P_{\mathrm{hi}}(\lambda) \ge \ln\lambda$ everywhere on the physical spectrum $[8, 72]$ of $H_{\mathrm{alt}}(p)$ \cite{Eriksson2026Cycle10}.
+\item The unique degree-$6$ polynomial $P_{\mathrm{lo}}(\lambda)$ interpolating $\ln\lambda$ at the lower cutoff $1$ (where $\ln 1 = 0$) and $(\ln\lambda, 1/\lambda)$ at double nodes $\{12^2, 26^2, 42^2\}$ has remainder $\ln\lambda - P_{\mathrm{lo}}(\lambda) = \frac{6!}{7!\,\xi^7}(\lambda-1)(\lambda-12)^2(\lambda-26)^2(\lambda-42)^2 \ge 0$ for all $\lambda \in [1, \infty)$, so $P_{\mathrm{lo}}(\lambda) \le \ln\lambda$ everywhere on $[1, 48]$!
+\end{itemize}
+
+Crucially, for the infrared modes of $H_{\mathrm{ord}}(p)$ that dip into $(0, 1)$, we must bound the shortfall $P_{\mathrm{lo}}(\lambda) - \ln\lambda$:
+\begin{lemma}[Zero-Float Bernstein Nonpositivity on ${[0,1]}$; Lean \texttt{thm10}]
+\label{lem:bernstein}
+Expressing $P_{\mathrm{lo}}(\lambda) = \sum_{j=0}^{6} b_j \binom{6}{j}\lambda^j(1-\lambda)^{6-j}$ in the degree-$6$ Bernstein basis on $[0,1]$, all $6$ lower control points are strictly negative ($b_0,\dots,b_5 < 0$) and $b_6 = P_{\mathrm{lo}}(1) = 0$ identically (certified in exact rational interval arithmetic via $18$-term $\operatorname{arctanh}$ bounds for $\ln 2,\ln 3,\ln 5,\ln 7,\ln 13$). Therefore $P_{\mathrm{lo}}(\lambda) \le 0$ for every $\lambda \in [0, 1]$, and hence for every $\lambda \in (0, 48]$:
+\begin{equation}
+\label{eq:piecewise-ln}
+\ln\lambda \ge P_{\mathrm{lo}}(\lambda) + \mathbf{1}_{\{\lambda < 1\}}\,\ln\lambda.
+\end{equation}
+\end{lemma}
+
+\subsection{Exact \texorpdfstring{$D_4$}{D4} \texorpdfstring{$4$}{4}-Design, \texorpdfstring{$24$}{24}-Cell Bound, and Infrared Tail Control}
+
+To bound the negative infrared term $\sum_{a=2}^{12}\langle \mathbf{1}_{\{\lambda_a(H_{\mathrm{ord}}(p)) < 1\}}\ln\lambda_a(H_{\mathrm{ord}}(p))\rangle_{\BZ}$ without any numerical integral, we apply Theorem~\ref{thm:coercivity} ($\lambda_a(H_{\mathrm{ord}}(p)) \ge \frac{1}{3}\Delta_{D_4}(p)$) together with two exact geometric theorems for the $D_4$ scalar Laplacian $\Delta_{D_4}(p)$:
+
+\begin{lemma}[$D_4$ $4$-Design and Continuous $24$-Cell Bound; Lean \texttt{thm08}]
+\label{lem:d4-geom}
+\leavevmode
+\begin{enumerate}
+\item For all $p = (p_0,p_1,p_2,p_3) \in \RR^4$, the $12$ positive $D_4$ roots form an exact spherical $4$-design:
+\begin{equation}
+\label{eq:4design}
+\sum_{j=0}^{11} (p\cdot e_j)^2 = 6\|p\|^2, \qquad \sum_{j=0}^{11} (p\cdot e_j)^4 = 6\|p\|^4.
+\end{equation}
+\item On the fundamental Voronoi $24$-cell $\mathcal{V}_{D_4^*} = \{p\in\RR^4 : |p_\mu|\le\pi,\ \sum_\mu |p_\mu| \le 2\pi\}$ (volume $|\mathcal{V}_{D_4^*}| = (2\pi)^4 / 2 = 8\pi^4$ since $\det(D_4)=2$), whenever $\max_\mu |p_\mu| \ge \pi/2$ we have $\Delta_{D_4}(p) \ge 12$.
+\emph{Proof:} Using $1-\cos(p_\mu\pm p_\nu) = 1-\cos p_\mu\cos p_\nu \pm \sin p_\mu\sin p_\nu$, summing over the $6$ coordinate pairs yields $\Delta_{D_4}(p) = 24 - 4\sum_{\mu<\nu} \cos p_\mu \cos p_\nu$. By $W(F_4)$ sign-and-permutation symmetry on $\mathcal{V}_{D_4^*}$ with $\max_\mu |p_\mu| \ge \pi/2$, we may order $\pi \ge p_0 \ge \pi/2$ (so $x_0=\cos p_0 \in [-1,0]$) and $0 \le p_3 \le \pi/2$ (since $p_0+p_1+p_2+p_3 \le 2\pi$ forces $\min_\mu |p_\mu| \le \pi/2$, so $x_3=\cos p_3 \in [0,1]$), while $x_1=\cos p_1, x_2=\cos p_2 \in [-1,1]$. Because $f(x_0,x_1,x_2,x_3) = 24 - 4\sum_{\mu<\nu} x_\mu x_\nu$ is multilinear (affine in each $x_\mu$ separately), its global minimum over $[-1,0]\times[-1,1]^2\times[0,1]$ is attained at one of the $16$ corners, where every value lies in $\{12, 20, 28, 36\} \ge 12$. (In Lean \texttt{thm08}, this is proved continuously for all ratios $x_\mu/s$ via $4$-step affine convexity.)
+\item Consequently, the infrared region $\Omega_{\mathrm{IR}} = \{p \in \mathcal{V}_{D_4^*} : \Delta_{D_4}(p) \le 3\}$ lies strictly inside $[-\pi/2,\pi/2]^4$. For every $p \in [-\pi/2,\pi/2]^4$ and every $D_4$ root $e_j$, we have $|\theta| = |p\cdot e_j| \le \pi$, on which Jordan's inequality $1-\cos\theta = 2\sin^2(\theta/2) \ge \frac{2}{\pi^2}\theta^2$ gives $\Delta_{D_4}(p) \ge \frac{24}{\pi^2}\|p\|^2$ and hence $\|p\|^2 \le \frac{\pi^2}{8}$ on $\Omega_{\mathrm{IR}}$. Applying $1-\cos\theta \ge \frac{\theta^2}{2} - \frac{\theta^4}{24}$ together with \eqref{eq:4design} yields
+\begin{equation}
+\label{eq:ir-quad}
+\Delta_{D_4}(p) \ge 6\|p\|^2 - \frac{1}{2}\|p\|^4 \ge \left(6 - \frac{\pi^2}{16}\right)\|p\|^2 > \frac{21}{4}\|p\|^2 \qquad (\forall p \in \Omega_{\mathrm{IR}}),
+\end{equation}
+where $6 - \frac{\pi^2}{16} > 6 - \frac{(22/7)^2}{16} = \frac{1055}{196} > \frac{1029}{196} = \frac{21}{4}$.
+\end{enumerate}
+\end{lemma}
+
+By Theorem~\ref{thm:coercivity} and \eqref{eq:ir-quad}, whenever $\lambda_a(H_{\mathrm{ord}}(p)) < 1$ we have $\Delta_{D_4}(p) < 3$, hence $p \in \Omega_{\mathrm{IR}}$ and $\lambda_a(H_{\mathrm{ord}}(p)) \ge \frac{1}{3}\cdot\frac{21}{4}\|p\|^2 = \frac{7}{4}\|p\|^2$, which implies $\|p\| < R_{\mathrm{IR}} = 2/\sqrt{7}$. Integrating the $4$-dimensional radial ball bound over $S^3$ ($\mathrm{Area}(S^3) = 2\pi^2$) against $|\mathcal{V}_{D_4^*}| = 8\pi^4$ gives an exact elementary integral for each of the $11$ physical modes:
+\begin{equation}
+\label{eq:ir-tail}
+\begin{aligned}
+I_{\mathrm{IR}} &:= \frac{11}{8\pi^4} \int_{\|p\|\le 2/\sqrt{7}} \bigl|\ln\bigl(\tfrac{7}{4}\|p\|^2\bigr)\bigr|\,d^4 p
+= \frac{11\cdot 2\pi^2}{8\pi^4}\cdot \frac{16}{49} \int_0^1 u^3 (-2\ln u)\,du \\
+&= \frac{11}{98\pi^2} < \frac{11}{98\,(314/100)^2} \approx 0.011385,
+\end{aligned}
+\end{equation}
+using $\int_0^1 u^3(-2\ln u)\,du = \frac{1}{8}$ and $\pi > 314/100$.
+
+\begin{theorem}[Zero-Quadrature Proof of the 4D $D_4$ Coleman--Weinberg Antiparadox; Lean \texttt{thm08}--\texttt{thm10}]
+\label{thm:cw-antiparadox}
+Combining the exact moments \eqref{eq:m-alt}--\eqref{eq:m-ord}, the degree-$6$ Hermite--Rolle weights, Lemma~\ref{lem:bernstein}, and the exact IR tail bound \eqref{eq:ir-tail}, exact $18$-term $\operatorname{arctanh}$ rational interval arithmetic certifies:
+\begin{align}
+\langle\ln\det' H_{\mathrm{alt}}\rangle_{\BZ} &\le \Bigl\langle\sum_{a=2}^{12} P_{\mathrm{hi}}\bigl(\lambda_a(H_{\mathrm{alt}})\bigr)\Bigr\rangle_{\BZ} < 34.637066, \label{eq:alt-hi}\\
+\langle\ln\det' H_{\mathrm{ord}}\rangle_{\BZ} &\ge \Bigl\langle\sum_{a=2}^{12} P_{\mathrm{lo}}\bigl(\lambda_a(H_{\mathrm{ord}})\bigr)\Bigr\rangle_{\BZ} - I_{\mathrm{IR}} > 34.665897 - 0.011385 = 34.654512, \label{eq:ord-lo}
+\end{align}
+and therefore
+\begin{equation}
+\label{eq:cw-final}
+\delta_{\mathrm{CW}}^{D_4} = \langle\ln\det' H_{\mathrm{alt}}\rangle_{\BZ} - \langle\ln\det' H_{\mathrm{ord}}\rangle_{\BZ} \le -0.017446 < -\frac{17}{1000} < 0.
+\end{equation}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_zero_quadrature_cw_proof.pdf}
+\caption{Zero-quadrature analytic proof of the 4D $D_4$ Coleman--Weinberg antiparadox (Theorem~\ref{thm:cw-antiparadox}). \textbf{(a)} Exact degree-$6$ Hermite--Rolle remainders $P_{\mathrm{hi}}(\lambda)-\ln\lambda \ge 0$ on $[8,72]$ and $P_{\mathrm{lo}}(\lambda)-\ln\lambda \le 0$ on $[1,48]$; inset shows the Bernstein control polygon $b_0,\dots,b_5<0$, $b_6=0$ certifying $P_{\mathrm{lo}}(\lambda) \le 0$ on $[0,1]$. \textbf{(b)} Exact rational budget proving $\langle\ln\det' H_{\mathrm{ord}}\rangle_{\BZ} > 34.654512 > 34.637066 > \langle\ln\det' H_{\mathrm{alt}}\rangle_{\BZ}$ ($\delta_{\mathrm{CW}}^{D_4} \le -0.017446$) without any numerical quadrature; numerical BZ reference integrals from \cite{Eriksson2026Cycle9} are shown solely for context.}
+\label{fig:cw-proof}
+\end{figure}
+
+\section{Standalone Lean~4.36.0 Formalization and Zero-Float Symbolic Audit}
+\label{sec:formalization}
+
+Every discrete algebraic, spectral-Gram, finite-geometric, and rational-interval core theorem in Sections~\ref{sec:signed-commutant}--\ref{sec:cw-proof} and Section~\ref{sec:l8-qmc} is formalized in the $100\%$ standalone, zero-import Lean~4.36.0 module \texttt{\small lean/\allowbreak D4HordCoercivity\allowbreak AndZeroQuadCW.lean} ($2{,}395$ lines; SHA-256 \texttt{\footnotesize bd2c7e672ac45699\allowbreak 51a47cf7a783c660\allowbreak 16e61b8268efcf17\allowbreak 1344f9cf5fc7773f}), compiled cleanly on OVH Limburgo under \texttt{lean -DwarningAsError=true} with zero \texttt{sorry}, zero \texttt{axiom}, zero \texttt{native\_decide}, and standard core axioms \texttt{[propext, Classical.choice, Quot.sound]} only (verified by \texttt{\#print axioms} on all $11$ theorems; Table~\ref{tab:lean-theorems}). Independently, \texttt{src/verify\_zero\_float.py} executes $10/10$ AST-audited zero-float SymPy certificates (confirming $0$ float literals, $0$ \texttt{float}/\texttt{Float}/\texttt{evalf}/\texttt{n} calls, and $0$ floating-point imports), and \texttt{pytest -v tests/test\_verify.py} passes $16/16$ regression and numerical cross-check tests.
+
+\paragraph{Scope of Lean Formalization and Trusted Analytic Bridge.}
+Because \texttt{\small D4HordCoercivity\allowbreak AndZeroQuadCW.lean} uses zero external imports (pure Lean~4 core without Mathlib's $\RR$, $\CC$, $\ln$, $\pi$, or measure-theory libraries), we delineate explicitly what is kernel-checked versus what rests on elementary paper analysis:
+\begin{itemize}
+\item \emph{Kernel-checked inside Lean~4.36.0 (\texttt{thm01}--\texttt{thm11}):} exact $D_4$ complex and signed $W(F_4)$ action, pure $O(4)$ 4-even+3-odd classification with universal iff characterization and count of all $1{,}152$ vanishing pairs (\texttt{thm01}); full $120\times 120$ signed commutant product bridge (\texttt{thm02}); universal quadratic/cubic SoS ring identities and $x^T X^2 x \ge 0$ (\texttt{thm03}); first-principles Laurent Gram identities for both $G_{24}$ and $G_{\mathrm{coerc}}$ (\texttt{thm04}); all $12$ central idempotents including all $144$ mutual products and all $300$ full $120\times 120$ commutators $E_a B_j = B_j E_a$ (\texttt{thm05}); universal integer quadratic-form PSD on $\ZZ^{120}$, Moore--Penrose kernel projectors, and $3$-point $X$-orbit uniqueness (\texttt{thm06}, \texttt{thm07}, publicly exporting all $12$ projections and nonzero minimal polynomials of $G_{\mathrm{coerc}}$); universal $D_4$ $2$- and $4$-design identities over $\ZZ$, $4$-step affine $16$-corner $24$-cell bound, and $c_0 = 21/4$ (\texttt{thm08}); full $12$-row Hermiticity and integer BZ trace moments $k=1,\dots,6$ (\texttt{thm09}); exact Hermite--Rolle weight systems, kernel-verified $7\times 7$ rational matrix identity $B M_{\mathrm{ord}} = T_{\mathrm{Bern}}$, Bernstein bounds $b_0,\dots,b_5\le 0$ and $b_6=0$, $18$-term $\operatorname{arctanh}$ rational intervals, and $\delta_{\mathrm{CW}}^{D_4} < -17/1000$ (\texttt{thm10}); and $L=8$ wrap-free geometry (\texttt{thm11}).
+\item \emph{Elementary analytic bridge on paper (not imported into zero-import Lean):} (i)~lifting symmetric integer quadratic-form PSD $x^T G x \ge 0$ ($\forall x\in\ZZ^{120}$) to Hermitian PSD $z^\dagger G z \ge 0$ ($\forall z\in\CC^{120}$) via $\QQ$-homogeneity, density in $\RR^{120}$, and real symmetry $z^\dagger G z = (\mathrm{Re}\,z)^T G(\mathrm{Re}\,z) + (\mathrm{Im}\,z)^T G(\mathrm{Im}\,z)$; (ii)~the longitudinal null vectors $H_{\mathrm{ord}}(p)v_0(p)=0$ and $H_{\mathrm{alt}}(p)v_{\mathrm{alt}}(p)=0$ (giving $m_0 = 11$ physical modes a.e.) together with Cycle~\#10's certified global envelope $\lambda_a(H_{\mathrm{alt}})\in[8,72]$ \cite{Eriksson2026Cycle10}; (iii)~classical Hermite--Rolle remainder sign from $\frac{d^7}{d\lambda^7}\ln\lambda = 6!\lambda^{-7}>0$; (iv)~the monotonic $\operatorname{arctanh}$ geometric-tail bracket and $\pi\in(314/100, 22/7)$; and (v)~Jordan's inequality $1-\cos\theta \ge \frac{2}{\pi^2}\theta^2$, the Taylor bound $1-\cos\theta \ge \frac{\theta^2}{2}-\frac{\theta^4}{24}$, and the elementary $4$D radial integral \eqref{eq:ir-tail}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the $11$ standalone Lean~4.36.0 theorems in \texttt{\small lean/\allowbreak D4HordCoercivityAndZeroQuadCW.lean} (zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, \texttt{-DwarningAsError=true}).}
+\label{tab:lean-theorems}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l p{9.6cm}@{}}
+\toprule
+Lean Theorem & Certified Mathematical Content \\
+\midrule
+\texttt{thm01\_d4\_complex\_and\_signed\_wf4\_classifier} & $D_4$ complex ($12$ roots, $24$ $K_4$, $72$ $\Ptet$), $B_{120}$, signed $W(F_4)$ action, pure $O(4)$ 4-even+3-odd classifier, universal iff \& count of $1{,}152$ vanishing pairs, symmetry \& equivariance \\
+\texttt{thm02\_signed\_wf4\_commutant\_full\_120x120\_bridge} & Full $120\times 120$ signed commutant product bridge via $360$-word $2$-stage transitivity + $30$ direct vanishing anti-stabilizers \\
+\texttt{thm03\_universal\_ring\_psd\_sos\_identities} & Universal quadratic \& $e_3=0$ cubic ring SoS + universal $\forall X=X^T, x^T X^2 x \ge 0$ \\
+\texttt{thm04\_exact\_laurent\_gram\_identities\_hord} & First-principles $1$-pass Laurent Gram identities for both $48 I_{12}-H_{\mathrm{ord}}=3Z_{24}^\dagger G_{24}Z_{24}$ and $12H_{\mathrm{ord}}+18v_0v_0^\dagger-4\Delta_{D_4}I_{12}=Z^\dagger G_{\mathrm{coerc}}Z$ \\
+\texttt{thm05\_twelve\_signed\_central\_idempotents} & All $12$ rational central idempotents $E_0,\dots,E_{11}$ ($\mathrm{glcm}=576$, all $144$ mutual products, all $300$ full $120\times 120$ centrality commutators $E_a B_j = B_j E_a$, $\sum E_a = I_{120}$, dims sum to $120$) \\
+\texttt{thm06\_upp24\_universal\_psd\_and\_x\_orbit\_uniqueness} & Universal $120\times 120$ PSD of $G_{24}$, rank-$2$ $B_{24}$ kernel projector $P_{\ker,24}$, universal reverse kernel characterization, \& exact $3$-point $X$-orbit uniqueness \\
+\texttt{thm07\_coercivity\_universal\_psd\_and\_all\_12\_blocks} & Universal $120\times 120$ PSD of $G_{\mathrm{coerc}}$ ($\lambda_2(H_{\mathrm{ord}})\ge \frac{1}{3}\Delta_{D_4}$), rank-$33$ kernel projector $P_{\ker,\mathrm{coerc}}$, \& all $12$ public isotypic projections and nonzero minpolys \\
+\texttt{thm08\_d4\_spherical\_4design\_and\_24cell\_bound} & Universal $D_4$ $2$-design \& $4$-design identities over $\ZZ$, continuous $4$-step affine $16$-corner $24$-cell bound $\Delta_{D_4}\ge 12$, \& $c_0 = 21/4 < 6-(22/7)^2/16$ \\
+\texttt{thm09\_bz\_trace\_moments\_k1\_to\_k6} & Exact Hermiticity \& full $12$-row integer BZ trace moments $k=1,\dots,6$ of $H_{\mathrm{alt}}$ (up to $31{,}121{,}411{,}328$) and $H_{\mathrm{ord}}$ (up to $12{,}250{,}559{,}232$) \\
+\texttt{thm10\_zero\_quad\_hermite\_rolle\_bernstein\_cw\_proof} & Exact degree-$6$ Hermite--Rolle weights, kernel-verified $7\times 7$ $B M_{\mathrm{ord}} = T_{\mathrm{Bern}}$, $18$-term $\operatorname{arctanh}$ rational intervals, Bernstein $b_0,\dots,b_5\le 0$ \& $b_6=0$, \& $\delta_{\mathrm{CW}}^{D_4} < -17/1000 < 0$ \\
+\texttt{thm11\_l8\_wrap\_free\_geometry\_and\_counts} & Exact wrap-free $L=8$ $3\times 3$ geometry ($0$ wraps vs.\ $6$ on $L=6$; $2{,}048$ sites, $24{,}576$ links, $65{,}536$ $K_3$, $147{,}456$ $\Ptet$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Wrap-Free \texorpdfstring{$L=8$}{L=8} Tree Propagator and 21-Chain 4D \texorpdfstring{$\mathrm{SU}(3)$}{SU(3)} QMC Campaign}
+\label{sec:l8-qmc}
+
+\subsection{Wrap-Free \texorpdfstring{$L=8$}{L=8} \texorpdfstring{$3\times 3$}{3x3} Geometry and Exact Tree-Level Benchmark}
+
+In \cite{Eriksson2026Cycle10} we proved that on the $L=6$ $D_4$ torus ($\ZZ^4_{\mathrm{even}}/6\ZZ^4$), $6$ of the $18$ orthogonal root pairs $(e_i,e_j)$ satisfy $3(e_i+e_j) \in 6\ZZ^4$, creating $3\times 3$ coordinate-plane loops that wrap halfway around the $L=6$ torus and drive $\chi_\perp(3,3)$ negative even at tree level. Passing to $L=8$ ($V = 8^4/2 = 2{,}048$ sites, $24{,}576$ links, $65{,}536$ $K_3$ triangles, $147{,}456$ $\Ptet$ Petrie cycles) completely eliminates all $3\times 3$ wraps: $3(e_i+e_j) \not\in 8\ZZ^4$ for all $18$ orthogonal root pairs (\texttt{thm11}, \texttt{cert\_09}).
+
+Evaluating the exact momentum-space tree-level $D_4$ gluon propagator on all $2{,}047$ nonzero dual momenta of the $L=8$ torus (\texttt{src/verify\_l8\_tree\_propagator.py}, gauge-invariance residual $4.70\times 10^{-16}$) yields:
+\begin{align*}
+\chi_{60}^{\mathrm{tree}}(2,2) &= 0.025314, &
+\chi_\perp^{\mathrm{tree}}(2,2) &= 0.020112\ \ (\text{disj } 0.020234,\ \text{cp } 0.019868), \\
+R_{\mathrm{tree}}^{L=8}(2,2) &= 1.258659, &
+\chi_{60}^{\mathrm{tree}}(3,3) &= 0.006909, \\
+R_{\mathrm{tree}}^{L=8}(3,3) &= 1.441583, &
+\chi_\perp^{\mathrm{tree}}(3,3) &= +0.004792\ \ (\text{disj } 0.005875,\ \text{cp } 0.002628).
+\end{align*}
+Crucially, \emph{both} orthogonal $3\times 3$ sub-families (disjoint-support and coordinate-plane) are now strictly positive, confirming total elimination of the $L=6$ wrap artifact.
+
+\subsection{21-Chain 4D \texorpdfstring{$\mathrm{SU}(3)$}{SU(3)} Cabibbo--Marinari QMC: Confining Crossover and Hot-vs-Cold \texorpdfstring{$L=8$}{L=8} Control}
+
+Using our exact Cabibbo--Marinari $3$-$\mathrm{SU}(2)$ Kennedy--Pendleton heatbath + Brown--Woch overrelaxation ($1\text{ HB} + 2\text{ OR}$) algorithm \cite{CabibboMarinari1982,KennedyPendleton1985,BrownWoch1987} with zero-copy staple gathering and periodic $\mathrm{SU}(3)$ reunitarization (worst unitarity residual $1.11\times 10^{-15}$, worst $|\det U - 1| = 1.34\times 10^{-15}$), we executed a $21$-chain 4D $\mathrm{SU}(3)$ QMC campaign on OVH Limburgo comparing the tree-level-matched magic isotropic action $w^*=2/3$ against pure triangular $K_3$ ($w=1$):
+\begin{itemize}
+\item \textbf{$12$ $L=6$ confining-crossover chains} ($\beta \in \{0.6, 0.8, 1.0, 1.2, 1.25, 1.32, 1.4\}$ for $w^*=2/3$ and $\beta\in\{0.6,0.8,1.0,1.2,1.4\}$ for $w=1$; $80$ thermalization + $160$--$200$ measurement sweeps; all drifts $\le 2.77\sigma$).
+\item \textbf{$9$ wrap-free $L=8$ chains} ($24{,}576$ $\mathrm{SU}(3)$ links each; $\beta\in\{1.5,1.9,2.4\}$ for hot $w^*=2/3$, hot $w=1$, and \emph{cold-start control} $w^*=2/3$; $50$--$60$ thermalization + $100$ measurement sweeps; all drifts $\le 1.56\sigma$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Selected equilibrium and control results from the $21$-chain 4D $\mathrm{SU}(3)$ Cabibbo--Marinari QMC campaign (\texttt{artifacts/cycle11\_qmc\_results.json}; jackknife errors in parentheses; $^\dagger$denotes the trapped hot-start finite-volume sector diagnosed by the cold-start control).}
+\label{tab:qmc-21}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l c c c c c c c c@{}}
+\toprule
+Chain ($L$, $w$, $\beta$, start) & $\langle P_{K_3}\rangle$ & $\langle P_{\Ptet}\rangle$ & $\chi_\perp(2,2)$ & $\chi_{60}(2,2)$ & $R_{\mathrm{iso}}(2,2)$ & $\chi_\perp(3,3)$ & $\chi_{60}(3,3)$ & Drift \\
+\midrule
+$L=6,\ w^*,\ 0.60$, hot & $0.08541(18)$ & $0.02563(11)$ & noise wall & noise wall & — & — & — & $0.11\sigma$ \\
+$L=6,\ w^*,\ 1.00$, hot & $0.19060(26)$ & $0.08602(17)$ & noise wall & noise wall & — & — & — & $1.77\sigma$ \\
+$L=6,\ w^*,\ 1.20$, hot & $0.36467(105)$ & $0.24092(109)$ & $1.238(432)$ & $1.269(80)$ & $1.025(356)$ & noise wall & — & $1.52\sigma$ \\
+$L=6,\ w^*,\ 1.25$, hot & $0.50549(46)$ & $0.39382(52)$ & $0.2754(75)$ & $0.3148(53)$ & $1.143(40)$ & $+0.009(114)$ & $0.099(46)$ & $0.83\sigma$ \\
+$L=6,\ w^*,\ 1.32$, hot & $0.55207(40)$ & $0.44611(43)$ & $0.1861(58)$ & $0.2331(28)$ & $1.253(36)$ & $-0.011(25)$ & $0.071(16)$ & $2.77\sigma$ \\
+$L=6,\ w^*,\ 1.40$, hot & $0.59207(24)$ & $0.49175(27)$ & $0.1541(50)$ & $0.1865(28)$ & $1.210(48)$ & $+0.000(21)$ & $0.060(9)$ & $0.11\sigma$ \\
+$L=6,\ K_3,\ 1.20$, hot & $0.51631(84)$ & $0.39935(97)$ & $0.2770(118)$ & $0.3169(61)$ & $1.144(38)$ & $+0.048(107)$ & $0.137(22)$ & $0.16\sigma$ \\
+$L=6,\ K_3,\ 1.40$, hot & $0.61535(31)$ & $0.51499(37)$ & $0.1397(38)$ & $0.1689(22)$ & $1.209(25)$ & $+0.035(13)$ & $0.064(7)$ & $0.96\sigma$ \\
+\midrule
+$L=8,\ w^*,\ 1.50$, cold & $0.62943(13)$ & $0.53518(14)$ & $0.1274(15)$ & $0.1504(16)$ & $1.180(13)$ & $+0.0327(64)$ & $0.0544(51)$ & $0.53\sigma$ \\
+$L=8,\ w^*,\ 1.90$, cold & $0.72518(15)$ & $0.64936(18)$ & $0.0760(7)$ & $0.0930(4)$ & $1.223(13)$ & $+0.0252(16)$ & $0.0329(24)$ & $0.85\sigma$ \\
+$L=8,\ w^*,\ 2.40$, cold & $0.79024(11)$ & $0.72940(13)$ & $0.0516(5)$ & $0.0626(5)$ & $1.213(10)$ & $+0.0168(13)$ & $0.0206(11)$ & $0.81\sigma$ \\
+$L=8,\ w^*,\ 1.50$, hot & $0.62949(18)$ & $0.53519(22)$ & $0.1401(40)$ & $0.1600(29)$ & $1.142(17)$ & $+0.0531(98)$ & $0.0646(70)$ & $0.41\sigma$ \\
+$L=8,\ w^*,\ 1.90$, hot$^\dagger$ & $0.72414(15)$ & $0.64806(19)$ & $0.1099(24)$ & $0.1185(16)$ & $1.078(16)$ & $+0.0879(63)$ & $0.0803(44)$ & $1.56\sigma$ \\
+$L=8,\ w^*,\ 2.40$, hot & $0.79017(9)$ & $0.72933(11)$ & $0.0498(7)$ & $0.0620(7)$ & $1.245(13)$ & $+0.0189(14)$ & $0.0204(9)$ & $0.77\sigma$ \\
+$L=8,\ K_3,\ 1.50$, hot & $0.64801(14)$ & $0.55397(17)$ & $0.1195(18)$ & $0.1408(15)$ & $1.178(22)$ & $+0.0362(54)$ & $0.0441(19)$ & $0.21\sigma$ \\
+$L=8,\ K_3,\ 1.90$, hot & $0.73382(12)$ & $0.65821(16)$ & $0.0741(17)$ & $0.0905(11)$ & $1.220(18)$ & $+0.0270(26)$ & $0.0344(19)$ & $0.13\sigma$ \\
+$L=8,\ K_3,\ 2.40$, hot & $0.79489(13)$ & $0.73425(16)$ & $0.0515(14)$ & $0.0628(9)$ & $1.219(16)$ & $+0.0199(12)$ & $0.0232(13)$ & $0.11\sigma$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three physical conclusions—together with explicit finite-size and autocorrelation diagnostics—emerge from Table~\ref{tab:qmc-21} and Figure~\ref{fig:l8-qmc}:
+\begin{enumerate}
+\item \textbf{Complete elimination of the $L=6$ $3\times 3$ wrap artifact and finite-volume $L=8$ sub-family hierarchy:} Whereas on $L=6$ the $w^*=2/3$ chains gave $\chi_\perp(3,3) = -0.011(25)$ at $\beta = 1.32$ and $+0.0004(208)$ (statistically zero) at $\beta = 1.40$, all $9$ wrap-free $L=8$ chains exhibit strictly positive $\chi_\perp(3,3) > 0$ at $+5.1\sigma$ to $+16.9\sigma$. Moreover, consistent with the exact $L=8$ tree-level hierarchy $\chi_{\mathrm{disj}}^{\mathrm{tree}}(3,3) = 0.005875 > 0.002628 = \chi_{\mathrm{cp}}^{\mathrm{tree}}(3,3)$ ($2.24\times$ larger because $3(e_i+e_j)$ still spans $6/8$ of the $L=8$ torus), the measured sub-families exhibit $\chi_{\mathrm{disj}}(3,3) > \chi_{\mathrm{cp}}(3,3)$ on $4$ of the $6$ equilibrated chains—with $2.1\sigma$--$2.9\sigma$ separation on three chains (\texttt{L8\_pureK3\_b1.5}: $0.0470(85)$ vs.\ $0.0145(72)$, $2.91\sigma$; \texttt{L8\_magic\_b2.4\_cold}: $0.0187(14)$ vs.\ $0.0129(23)$, $2.15\sigma$; \texttt{L8\_magic\_b1.5\_cold}: $0.0402(81)$ vs.\ $0.0180(67)$, $2.11\sigma$)—and statistically compatible point estimates within $0.7\sigma$ at $\beta=1.9$.
+\item \textbf{Hot-vs-cold $L=8$ diagnostics: $-4.9\sigma$ trapped sector at $\beta=1.9$ and extended-loop slow modes:} At $\beta=1.5$ and $\beta=2.4$, hot-start and cold-start $L=8$ $w^*=2/3$ chains agree closely in local plaquette $\langle P_{K_3}\rangle$ ($0.28\sigma$ and $0.52\sigma$). At $\beta=1.9$, however, the hot-start chain exhibits a $-4.9\sigma$ plaquette depression ($0.72414(15)$ vs.\ cold $0.72518(15)$) paired with a $3.5\times$ inflation of $\chi_\perp(3,3)$ ($0.0879(63)$ vs.\ cold $0.0252(16)$)—the classic diagnostic of a frozen $\ZZ_3$ center-vortex / Polyakov-sector twist when quenching a Haar-random configuration into the deconfined/weak-coupling window on a finite $L=8$ torus. Even where $\langle P_{K_3}\rangle$ agrees, extended Creutz ratios reveal residual hot-vs-cold autocorrelation over $50$--$60$ thermalization sweeps: at $\beta=1.5$, $\chi_\perp(2,2)$ differs by $2.97\sigma$ ($0.1401(40)$ vs.\ $0.1274(15)$), $\chi_{60}(2,2)$ by $2.90\sigma$ ($0.1600(29)$ vs.\ $0.1504(16)$), and $\chi_{\mathrm{cp}}(3,3)$ by $2.78\sigma$ ($0.0655(157)$ vs.\ $0.0180(67)$), while $\chi_\perp(2,2)$ at $\beta=2.4$ differs by $2.13\sigma$ ($0.0498(7)$ vs.\ $0.0516(5)$). On the cold-start $w^*=2/3$ branch and the hot-start $K_3$ branch, $\chi_\perp(3,3)$ decreases strictly monotonically with $\beta$: $0.0327(64)\to 0.0252(16)\to 0.0168(13)$ ($w^*=2/3$) and $0.0362(54)\to 0.0270(26)\to 0.0199(12)$ ($K_3$).
+\item \textbf{Confining crossover and honest noise-wall boundary:} Across the $L=6$ scan, $R_{\mathrm{iso}}(2,2)$ remains near the tree-level plateau through $\beta=1.32$ ($1.253(36)$) before bending downward at $\beta\le 1.25$ through $1.143(40)$ ($w^*=2/3,\ \beta=1.25$, $\langle P_{K_3}\rangle = 0.5055$) and $1.144(38)$ ($K_3,\ \beta=1.20$, $\langle P_{K_3}\rangle = 0.5163$) to $1.025(356)$ ($w^*=2/3,\ \beta=1.20$, $\langle P_{K_3}\rangle = 0.3647$). On $L=8$ across $\beta \in \{1.5, 1.9, 2.4\}$, $R_{\mathrm{iso}}(3,3)$ takes values $1.66(46),\; 1.31(13),\; 1.23(9)$ ($w^*$, cold—with $\beta=1.9$ at $1.0\sigma$ and $\beta=2.4$ at $2.3\sigma$ below $R_{\mathrm{tree}}^{L=8}(3,3) = 1.4416$, while $\beta=1.5$ carries large statistical uncertainty) and $1.22(21),\; 1.28(10),\; 1.16(3)$ ($K_3$, hot—reaching $8.9\sigma$ below $1.4416$ at $\beta=2.4$). For $\beta \le 1.0$ ($\langle P_{K_3}\rangle \le 0.26$), $W(2\times 2)$ drops below the $10^{-3}$ bare-QMC noise floor, identifying APE smearing \cite{Albanese1987} and L\"uscher--Weisz multilevel integration \cite{LuscherWeisz2001} (combined with longer $\ge 500$-sweep thermalization) as the natural next step for deep strong-coupling $R_{\mathrm{iso}}$ extraction.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig3_confining_crossover_and_l8_qmc.pdf}
+\caption{Non-perturbative 4D $\mathrm{SU}(3)$ Cabibbo--Marinari QMC results ($21$ chains, Table~\ref{tab:qmc-21}). \textbf{(a)} Confining-to-weak-coupling crossover of $R_{\mathrm{iso}}(2,2) = \chi_{60}/\chi_\perp$ vs.\ mean triangular plaquette $\langle P_{K_3}\rangle$, bending downward from the tree-level value $1.2587$ toward continuum $\mathrm{SO}(4)$ area-law isotropy $\sqrt{3}/2 = 0.8660$. \textbf{(b)} Wrap-free $L=8$ $3\times 3$ Creutz ratios $\chi_\perp(3,3) > 0$ ($+5.1\sigma$ to $+16.9\sigma$), highlighting the monotonic cold-start equilibrium branch and the $-4.9\sigma$ trapped hot-start sector caught at $\beta=1.9$.}
+\label{fig:l8-qmc}
+\end{figure}
+
+\section{Discussion and Outlook}
+\label{sec:discussion}
+
+We have established a complete signed $W(F_4)$ Positivstellensatz framework for the physical gauge-invariant Petrie-action Hessian $H_{\mathrm{ord}}(p)$ on the 4D $D_4$ lattice: exact global upper bound $\lambda_{12} \le 48$ (uniquely saturated on the $3$-point triality $X$-orbit), exact global sharp infrared acoustic coercivity $\lambda_2(H_{\mathrm{ord}}(p)) \ge \frac{1}{3}\Delta_{D_4}(p)$, and the first zero-quadrature analytic proof of the one-loop 4D $D_4$ Coleman--Weinberg antiparadox $\delta_{\mathrm{CW}}^{D_4} < -17/1000 < 0$—all formally verified in standalone Lean~4.36.0.
+
+We emphasize clear epistemic boundaries: (i) Theorems~\ref{thm:signed-commutant}--\ref{thm:cw-antiparadox} are rigorous finite-lattice and continuum-BZ spectral/one-loop theorems, not a non-perturbative proof of the continuum 4D Yang--Mills mass gap (which requires full multiscale renormalization-group control of large-field fluctuations \cite{Balaban1984}); and (ii) our $L=8$ QMC results demonstrate wrap-free positive $3\times 3$ Creutz ratios and hot/cold sector diagnostics at finite lattice spacing, while extraction of continuum string tensions deep in the confining phase ($\beta \le 1.1$) requires longer thermalization and smeared/multilevel Wilson-loop estimators. Because $H_{\mathrm{ord}}(p) \equiv 3 H_{K_3}(p)$ identically across all $144$ entries, Theorems~\ref{thm:upp24} and \ref{thm:coercivity} already establish sharp global upper and infrared acoustic coercivity bounds for the entire tree-level-matched quadratic action family $3w S_{K_3} + (1-w)S_{\Ptet}$ at every $w\in[0,1]$. Natural next steps (Cycle~\#12) therefore target genuinely $w$-dependent and multiscale objects: (a)~signed $W(F_4)$ Positivstellensatz bounds for Balaban-style block-spin gauge covariance kernels and non-Abelian background-field / quartic Symanzik $O(a^2)$ vertices (where $w^* = 2/3$ strictly differs from $w=1$), (b)~formalizing the elementary real/complex analytic bridge of Section~\ref{sec:formalization} inside Mathlib, and (c)~APE-smeared, L\"uscher--Weisz multilevel $L=8$--$10$ $\mathrm{SU}(3)$ QMC with extended ($\ge 500$-sweep) thermalization to resolve deep confining rotational isotropy.
+
+\section*{Reproducibility and Artifacts}
+All code, Lean~4.36.0 proofs, JSON artifacts, and reproduction scripts are openly archived under MIT license at \url{https://github.com/lluiseriksson/d4-ym-hord-coercivity-cw-proof-and-l8-qmc} (\texttt{v1.0.0}) and sovereign record \texttt{ARR-2026-28PKHZ4FTCZTSVC5} on \url{https://airr.science}.
+
+\begin{thebibliography}{99}
+\bibitem{Wilson1974} K.~G.~Wilson, ``Confinement of quarks,'' \emph{Phys.\ Rev.\ D} \textbf{10} (1974), 2445--2459.
+\bibitem{Creutz1980} M.~Creutz, ``Monte Carlo study of quantized $\mathrm{SU}(2)$ gauge theory,'' \emph{Phys.\ Rev.\ D} \textbf{21} (1980), 2308--2315.
+\bibitem{Celmaster1982} W.~Celmaster, ``Gauge theories on the body-centered hypercubic lattice,'' \emph{Phys.\ Rev.\ D} \textbf{26} (1982), 2955--2963.
+\bibitem{Symanzik1983} K.~Symanzik, ``Continuum limit and improved action in lattice theories,'' \emph{Nucl.\ Phys.\ B} \textbf{226} (1983), 187--204.
+\bibitem{CabibboMarinari1982} N.~Cabibbo and E.~Marinari, ``A new method for updating $\mathrm{SU}(N)$ matrices in computer simulations of gauge theories,'' \emph{Phys.\ Lett.\ B} \textbf{119} (1982), 387--390.
+\bibitem{KennedyPendleton1985} A.~D.~Kennedy and B.~J.~Pendleton, ``Improved heatbath method for Monte Carlo calculations in lattice gauge theories,'' \emph{Phys.\ Lett.\ B} \textbf{156} (1985), 393--399.
+\bibitem{BrownWoch1987} F.~R.~Brown and T.~J.~Woch, ``Overrelaxed heat-bath and Metropolis algorithms for accelerating pure gauge Monte Carlo calculations,'' \emph{Phys.\ Rev.\ Lett.} \textbf{58} (1987), 2394--2396.
+\bibitem{Albanese1987} M.~Albanese et al.\ (APE Collaboration), ``Glueball masses and string tension in lattice QCD,'' \emph{Phys.\ Lett.\ B} \textbf{192} (1987), 163--169.
+\bibitem{LuscherWeisz2001} M.~L\"uscher and P.~Weisz, ``Locality and exponential error reduction in numerical lattice gauge theory,'' \emph{JHEP} \textbf{09} (2001), 010.
+\bibitem{ColemanWeinberg1973} S.~Coleman and E.~Weinberg, ``Radiative corrections as the origin of spontaneous symmetry breaking,'' \emph{Phys.\ Rev.\ D} \textbf{7} (1973), 1888--1910.
+\bibitem{Balaban1984} T.~Balaban, ``Propagators and renormalization transformations for lattice gauge theories I--II,'' \emph{Commun.\ Math.\ Phys.} \textbf{95} (1984), 17--40; \textbf{96} (1984), 223--250.
+\bibitem{ConwaySloane1999} J.~H.~Conway and N.~J.~A.~Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, 1999.
+\bibitem{Putinar1993} M.~Putinar, ``Positive polynomials on compact semi-algebraic sets,'' \emph{Indiana Univ.\ Math.\ J.} \textbf{42} (1993), 969--984.
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' \emph{CADE-28}, LNAI \textbf{12699} (2021), 625--635.
+\bibitem{Eriksson2026Cycle8} L.~Eriksson, ``Quantum Coleman--Weinberg selection and plaquette duality in 4D $D_4$ $\mathrm{SU}(N)$ lattice Yang--Mills,'' \texttt{AIRR.SCIENCE} \texttt{ARR-2026-376DG2KD309J4SMZ} (2026).
+\bibitem{Eriksson2026Cycle9} L.~Eriksson, ``Magic isotropic $w^*=2/3$ Symanzik cure and $\Lambda$-parameter ratio on the 4D $D_4$ lattice,'' \texttt{AIRR.SCIENCE} \texttt{ARR-2026-7NN1GPAPAZ9TVB4H} (2026).
+\bibitem{Eriksson2026Cycle10} L.~Eriksson, ``Global coset-gap Positivstellensatz for 4D $D_4$ lattice Yang--Mills and $L=6$ $\mathrm{SU}(3)$ isotropy,'' \texttt{AIRR.SCIENCE} \texttt{ARR-2026-3CR3AT82KJ841821} (2026).
+\end{thebibliography}
+
+\end{document}
