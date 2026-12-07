@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate 3 publication-grade Type-42 vector PDF figures for Cycle #11
-(ARR-2026-28PKHZ4FTCZTSVC5):
+(ARR-2026-1K4F6BC1KC9D5SS3):
   - figs/fig1_hord_coercivity_and_x_orbit.pdf
   - figs/fig2_zero_quadrature_cw_proof.pdf
   - figs/fig3_confining_crossover_and_l8_qmc.pdf

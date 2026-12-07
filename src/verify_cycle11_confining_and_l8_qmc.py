@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cycle #11 (ARR-2026-28PKHZ4FTCZTSVC5) Large-Scale 4D SU(3) Cabibbo-Marinari QMC Campaign:
+Cycle #11 (ARR-2026-1K4F6BC1KC9D5SS3) Large-Scale 4D SU(3) Cabibbo-Marinari QMC Campaign:
   - Suite A (Deep Confining Crossover on L=6: 648 sites, 7,776 SU(3) links):
       10 independent Hot-start chains across beta in {0.6, 0.8, 1.0, 1.2, 1.4} for
       Magic Cure II (w*=2/3) vs Pure K_3 (w=1), using Cabibbo-Marinari 1 HB + 2 OR
@@ -565,7 +565,7 @@ def main():
     out_path = "artifacts/cycle11_qmc_results.json" if mode == "all" else f"artifacts/cycle11_qmc_{mode}.json"
     chain_wall_sum = float(sum(r.get("wall_s", 0.0) for r in results))
     summary = {
-        "record_id": "ARR-2026-28PKHZ4FTCZTSVC5",
+        "record_id": "ARR-2026-1K4F6BC1KC9D5SS3",
         "mode": mode, "n_chains": len(results),
         "total_chain_cpu_s": chain_wall_sum,
         "total_wall_s": max(float(time.time() - t0), chain_wall_sum),

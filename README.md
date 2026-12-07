@@ -1,6 +1,6 @@
 # Signed $W(F_4)$ Positivstellensatz Coercivity of $H_{\mathrm{ord}}$, Zero-Quadrature Proof of the 4D $D_4$ Coleman–Weinberg Antiparadox, and Wrap-Free $L=8$ $\mathrm{SU}(3)$ Lattice Yang–Mills QMC
 
-**AIRR.SCIENCE Record:** `ARR-2026-28PKHZ4FTCZTSVC5`  
+**AIRR.SCIENCE Record:** `ARR-2026-1K4F6BC1KC9D5SS3`  
 **Author:** Lluis Eriksson  
 **License:** MIT
 

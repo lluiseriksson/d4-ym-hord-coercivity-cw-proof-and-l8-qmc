@@ -1,4 +1,4 @@
-"""Cycle #11 (ARR-2026-28PKHZ4FTCZTSVC5) comprehensive regression & verification test suite."""
+"""Cycle #11 (ARR-2026-1K4F6BC1KC9D5SS3) comprehensive regression & verification test suite."""
 import json
 from fractions import Fraction
 from pathlib import Path
@@ -68,7 +68,7 @@ def test_10_ast_zero_float_self_audit(ctx):
 
 def test_11_exact_tables_json_consistency():
     tbl = json.loads((ROOT / "artifacts" / "cycle11_exact_tables.json").read_text(encoding="utf-8"))
-    assert tbl["record_id"] == "ARR-2026-28PKHZ4FTCZTSVC5"
+    assert tbl["record_id"] == "ARR-2026-1K4F6BC1KC9D5SS3"
     assert tbl["signed_commutant_dim"] == 25
     assert tbl["vanishing_pairs"] == 1152
     assert tbl["glcm"] == 576
@@ -159,7 +159,7 @@ def test_16_qmc_campaign_artifact_present_and_equilibrated():
     qmc_path = ROOT / "artifacts" / "cycle11_qmc_results.json"
     assert qmc_path.exists()
     d = json.loads(qmc_path.read_text(encoding="utf-8"))
-    assert d["record_id"] == "ARR-2026-28PKHZ4FTCZTSVC5"
+    assert d["record_id"] == "ARR-2026-1K4F6BC1KC9D5SS3"
     assert len(d["chains"]) == 21
     assert d["max_unitarity_err"] < 1e-13
     assert d["max_det_err"] < 1e-13
